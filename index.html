@@ -21,9 +21,9 @@ figure{margin:0}img{display:block;width:100%;height:auto}figcaption,.note{font-s
 .dark{background:#1b0812;color:#fbeef3;--ink:#fbeef3;--soft:#d3b9c5;--hot:#ff6f9b;--line:#573345}
 /* opening */
 .hero{padding:0;position:relative}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;min-height:min(680px,88vh)}
-.hero p{font-size:19px;color:var(--soft)}.hero h1{margin-bottom:20px}
-canvas{display:block;width:100%;aspect-ratio:1/.86}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;min-height:88vh;min-height:88svh;gap:24px}
+.hero p{font-size:19px;color:var(--soft)}.hero h1{margin-bottom:20px;font-size:clamp(34px,min(5vw,8.5vh),84px)}.hero figcaption{text-align:center}
+canvas{display:block;width:min(100%,92vh);width:min(100%,92svh);margin:auto;aspect-ratio:1/.86}
 .btn{display:inline-block;background:#ff4f86;color:#1b0812;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:4px;margin-top:6px}
 /* bars */
 .bar{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:12px;align-items:center;margin:10px 0;font-variant-numeric:tabular-nums}
@@ -48,7 +48,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#ff4f86;cursor:po
 :focus-visible{outline:3px solid #ff9dbb;outline-offset:3px}
 .out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:26px}
 .out b{display:block;font-size:clamp(26px,3.4vw,40px);font-stretch:112%;line-height:1.1;font-variant-numeric:tabular-nums}.out span{font-size:14.5px;color:var(--soft);line-height:1.35;display:block}
-.ch{margin-bottom:26px}.ch svg{display:block;width:100%;height:270px}.ch h3{font-size:17px;margin-bottom:4px}
+.ch{margin-bottom:26px}.ch svg{display:block;width:100%;height:clamp(240px,36vh,460px)}.ch h3{font-size:17px;margin-bottom:4px}
 svg text{font-family:Archivo,Arial,sans-serif}
 /* timeline */
 .tl{list-style:none;margin:30px 0 0;padding:0}.tl li{display:grid;grid-template-columns:170px minmax(0,1fr) 110px;gap:22px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
@@ -56,21 +56,18 @@ svg text{font-family:Archivo,Arial,sans-serif}
 .cav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px;margin-top:28px}.cav p{font-size:16px;margin:0}
 .big{font-size:clamp(44px,7vw,84px);font-weight:800;font-stretch:115%;line-height:1;color:var(--hot);font-variant-numeric:tabular-nums}
 .src{font-size:15px}.src li{margin-bottom:9px;overflow-wrap:anywhere}.src ul{padding-left:20px}
-/* reaction animation */
-.p{animation:6s linear infinite}.pd{animation-name:d}.pt{animation-name:t}.ph{animation-name:h}.pn{animation-name:n}.pf{animation-name:f;transform-origin:300px 170px}
-@keyframes d{0%{transform:translate(-60px,-40px);opacity:0}8%{opacity:1}42%{transform:translate(170px,75px);opacity:1}45%,100%{transform:translate(170px,75px);opacity:0}}
-@keyframes t{0%{transform:translate(-60px,40px);opacity:0}8%{opacity:1}42%{transform:translate(170px,-75px);opacity:1}45%,100%{transform:translate(170px,-75px);opacity:0}}
-@keyframes f{0%,40%{transform:scale(.1);opacity:0}48%{transform:scale(1.25);opacity:1}66%,100%{transform:scale(1.5);opacity:0}}
-@keyframes h{0%,43%{transform:translate(-160px,75px);opacity:0}47%{opacity:1}72%,94%{transform:none;opacity:1}100%{opacity:0}}
-@keyframes n{0%,43%{transform:translate(-160px,-75px);opacity:0}47%{opacity:1}66%,94%{transform:none;opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.p{animation:none}html{scroll-behavior:auto}}
+/* moving graphics: sized from both the width and the height of the page */
+.stage{background:#1b0812;margin:clamp(28px,4vw,52px) 0 0}
+#react{display:block;width:100%;height:clamp(240px,min(56vw,68vh),1100px);height:clamp(240px,min(56vw,68svh),1100px)}
+.wide{width:min(1800px,100% - 36px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:900px){.two,.tool,.hero .in{grid-template-columns:minmax(0,1fr)}.hero .in{padding:36px 0 10px;min-height:0}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.why,.cav{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:98px minmax(0,1fr) 52px;font-size:15px}.tl li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.tl p{grid-column:1/-1;grid-row:2}.out{gap:12px}.out span{font-size:13px}.mix span{font-size:13px;padding:6px 3px}.mix em{display:none}}
 </style>
 </head>
 <body>
 
-<section class="hero dark"><div class="in">
+<section class="hero dark"><div class="in wide">
   <div>
     <h1>Fusion could help America stop burning coal and gas for power</h1>
     <p>Fusion is the process that lights the sun. If engineers can turn it into affordable power plants, it could supply electricity day and night without releasing carbon dioxide from its fuel. That would help slow climate change, but only alongside the clean power we can build today.</p>
@@ -95,21 +92,16 @@ svg text{font-family:Archivo,Arial,sans-serif}
 <section class="night"><figure><img src="images/us-at-night.jpg" alt="Satellite view of the United States at night, with city lights brightest across the eastern half" width="1280" height="853"><figcaption class="in">The United States at night, assembled from satellite images taken in 2012. Photo: NASA.</figcaption></figure></section>
 
 <section style="background:var(--rose)"><div class="in">
-  <div class="two"><div>
+  <div class="two" style="align-items:start"><div>
     <h2>Fusion joins atoms instead of splitting them</h2>
     <p>Today's nuclear plants split heavy atoms, a process called fission. Fusion does the opposite. It pushes together two forms of hydrogen, <b>deuterium</b> and <b>tritium</b>, until they merge into helium.</p>
+  </div><div>
     <p>The helium and the leftover neutron weigh slightly less than the hydrogen did. The missing mass becomes energy. No carbon is involved, so the reaction makes no CO₂.</p>
     <p>The catch is heat. In a magnet-based machine, the fuel must reach more than 100 million degrees Celsius, several times hotter than the center of the sun.</p>
-  </div>
-  <svg viewBox="0 0 600 340" role="img" aria-label="Animated diagram: deuterium and tritium collide, fuse, and release helium, a neutron and energy">
-    <defs><radialGradient id="fl"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ff7ba3"/><stop offset="1" stop-color="#ff4f86" stop-opacity="0"/></radialGradient></defs>
-    <rect width="600" height="340" fill="#1b0812"/>
-    <g class="p pf"><circle cx="300" cy="170" r="74" fill="url(#fl)"/><text x="300" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" paint-order="stroke" stroke="#7a1238" stroke-width="5">Energy</text></g>
-    <g class="p pd"><circle cx="118" cy="95" r="19" fill="#ff4f86"/><circle cx="146" cy="95" r="19" fill="#d9ccd4"/><text x="132" y="50" text-anchor="middle" font-size="18" fill="#fff">Deuterium</text></g>
-    <g class="p pt"><circle cx="116" cy="238" r="19" fill="#ff4f86"/><circle cx="146" cy="236" r="19" fill="#d9ccd4"/><circle cx="131" cy="260" r="19" fill="#d9ccd4"/><text x="131" y="306" text-anchor="middle" font-size="18" fill="#fff">Tritium</text></g>
-    <g class="p ph"><circle cx="446" cy="84" r="19" fill="#ff4f86"/><circle cx="474" cy="84" r="19" fill="#d9ccd4"/><circle cx="446" cy="111" r="19" fill="#d9ccd4"/><circle cx="474" cy="111" r="19" fill="#ff4f86"/><text x="460" y="48" text-anchor="middle" font-size="18" fill="#fff">Helium</text></g>
-    <g class="p pn"><circle cx="460" cy="245" r="19" fill="#d9ccd4"/><text x="460" y="292" text-anchor="middle" font-size="18" fill="#fff">Neutron</text></g>
-  </svg></div>
+  </div></div>
+</div>
+<div class="stage"><svg id="react" role="img" aria-label="Animated diagram: deuterium and tritium collide, fuse, and release helium, a neutron and energy"></svg></div>
+<div class="in">
   <ol class="chain" id="chain"></ol>
 </div></section>
 
@@ -223,25 +215,25 @@ let S={...pre.Middle,demand:1.5,clean:80,first:'coal'}, rows;
 const F=['start','rate','demand','clean'], fmt=n=>Math.round(n).toLocaleString('en-US');
 $('presets').innerHTML=Object.keys(pre).map(k=>`<button type="button" data-pre="${k}">${k}</button>`).join('');
 function axes(svg,max,step){
-  const w=svg.clientWidth||600,h=270,l=46,r=8,t=12,b=28,x=y=>l+(y-2025)/35*(w-l-r),Y=v=>h-b-v/max*(h-t-b);let g='';
+  const w=svg.clientWidth||600,h=svg.clientHeight||270,l=46,r=8,t=12,b=28,x=y=>l+(y-2025)/35*(w-l-r),Y=v=>h-b-v/max*(h-t-b);let g='';
   for(let v=0;v<=max;v+=step)g+=`<line x1="${l}" x2="${w-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#4d2c3c"/><text x="${l-7}" y="${Y(v)+5}" text-anchor="end" font-size="13" fill="#d3b9c5">${fmt(v)}</text>`;
   for(const y of w<420?[2025,2040,2060]:[2025,2030,2040,2050,2060])g+=`<text x="${x(y)}" y="${h-7}" text-anchor="${y===2060?'end':y===2025?'start':'middle'}" font-size="13" fill="#d3b9c5">${y}</text>`;
-  return{w,x,Y,g};
+  return{w,h,x,Y,g};
 }
 const path=(a,x,Y,k)=>a.map((r,i)=>(i?'L':'M')+x(r.y).toFixed(1)+' '+Y(k(r)).toFixed(1)).join('');
 const halo='paint-order="stroke" stroke="#1b0812" stroke-width="5" stroke-linejoin="round"';
 function draw(){
   if(!rows)return; const last=rows[35];
-  {const top=Math.max(...rows.map(r=>r.co2No)),step=top>2000?1000:500,max=Math.ceil(top*1.08/step)*step,{x,Y,g}=axes($('c1'),max,step),A=path(rows,x,Y,r=>r.co2No),B=path(rows,x,Y,r=>r.co2),back=path([...rows].reverse(),x,Y,r=>r.co2).replace('M','L');
+  {const top=Math.max(...rows.map(r=>r.co2No)),step=top>2000?1000:500,max=Math.ceil(top*1.08/step)*step,{h,x,Y,g}=axes($('c1'),max,step),A=path(rows,x,Y,r=>r.co2No),B=path(rows,x,Y,r=>r.co2),back=path([...rows].reverse(),x,Y,r=>r.co2).replace('M','L');
   const gap=last.co2No-last.co2>max*.13;
   $('c1').innerHTML=g+`<path d="${A}${back}Z" fill="#ff4f86" opacity=".22"/><path d="${A}" fill="none" stroke="#e9dbe2" stroke-width="2.5" stroke-dasharray="6 5"/><path d="${B}" fill="none" stroke="#ff4f86" stroke-width="4"/>`+
-   `<text x="${x(2060)-4}" y="${Math.max(16,Y(last.co2No)-10)}" text-anchor="end" font-size="15" fill="#fff" ${halo}>${gap?'Without fusion':S.rate?'With and without fusion':'No fusion'}</text>`+(gap?`<text x="${x(2060)-4}" y="${Y(last.co2)>215?Y(last.co2)-12:Y(last.co2)+22}" text-anchor="end" font-size="15" font-weight="700" fill="#ff8fb1" ${halo}>With fusion</text>`:'');}
+   `<text x="${x(2060)-4}" y="${Math.max(16,Y(last.co2No)-10)}" text-anchor="end" font-size="15" fill="#fff" ${halo}>${gap?'Without fusion':S.rate?'With and without fusion':'No fusion'}</text>`+(gap?`<text x="${x(2060)-4}" y="${Y(last.co2)>h-55?Y(last.co2)-12:Y(last.co2)+22}" text-anchor="end" font-size="15" font-weight="700" fill="#ff8fb1" ${halo}>With fusion</text>`:'');}
   {const top=Math.max(...rows.map(r=>r.need)),max=Math.ceil(top/2000)*2000,{x,Y,g}=axes($('c2'),max,2000);let acc=()=>0,o='',lab='';
   for(const[k,n,c]of[['other','Other clean power','#7fd0b8'],['gas','Natural gas','#e08a55'],['coal','Coal','#a58f9b'],['fusion','Fusion','#ff4f86']]){
     const lo=acc,hi=r=>lo(r)+r[k];o+=`<path d="${path(rows,x,Y,hi)}${path([...rows].reverse(),x,Y,lo).replace('M','L')}Z" fill="${c}" stroke="#1b0812" stroke-width="1.5"/>`;
     // Label each band where it is tall enough, as far right as possible; fusion always gets a label
     let done=0;
-    for(let i=33;i>8;i--){const r=rows[i];if(Y(lo(r))-Y(hi(r))>22&&Y(lo(rows[i-7]))-Y(hi(rows[i-7]))>18){lab+=`<text x="${x(r.y)}" y="${(Y(lo(rows[i-3]))+Y(hi(rows[i-3])))/2+5}" text-anchor="end" font-size="15" font-weight="700" fill="#1b0812">${n}</text>`;done=1;break}}
+    for(let i=33;i>8;i--){const r=rows[i];if(Y(lo(r))-Y(hi(r))>22&&Y(lo(rows[i-7]))-Y(hi(rows[i-7]))>25){lab+=`<text x="${x(r.y)}" y="${(Y(lo(rows[i-3]))+Y(hi(rows[i-3])))/2+5}" text-anchor="end" font-size="15" font-weight="700" fill="#1b0812">${n}</text>`;done=1;break}}
     if(!done&&k==='fusion'&&last.fusion>1)lab+=`<text x="${x(2060)-6}" y="${Math.max(14,Y(hi(last))-10)}" text-anchor="end" font-size="15" font-weight="700" fill="#ff8fb1" ${halo}>${n}</text>`;
     acc=hi}
   $('c2').innerHTML=g+o+lab;}
@@ -267,6 +259,29 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 const go=d=>{if(d&&d.start)S={...S,...d};render()};hot?.ready?hot.ready(go):go(hot?.data);
 if(!rows)render();
 const ro=new ResizeObserver(draw);ro.observe($('c1'));
+
+// Fusion reaction. The drawing is 340 units tall and as many units wide as the page allows,
+// so sizes follow the height and travel distances follow the width.
+const rx=$('react'),P1='#ff4f86',N1='#d9ccd4';
+const ball=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="21" fill="${c}"/>`,cap=(y,t)=>`<text y="${y}" text-anchor="middle" font-size="20" font-weight="600" fill="#fff">${t}</text>`;
+rx.innerHTML=`<defs><radialGradient id="fl"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ff7ba3"/><stop offset="1" stop-color="#ff4f86" stop-opacity="0"/></radialGradient></defs>
+<g><circle r="105" fill="url(#fl)"/><text y="7" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" paint-order="stroke" stroke="#7a1238" stroke-width="5">Energy</text></g>
+<g>${ball(-15,0,P1)+ball(15,0,N1)+cap(-36,'Deuterium')}</g><g>${ball(-16,-10,P1)+ball(16,-10,N1)+ball(0,15,N1)+cap(60,'Tritium')}</g>
+<g>${ball(-15,-15,P1)+ball(15,-15,N1)+ball(-15,15,N1)+ball(15,15,P1)+cap(-50,'Helium')}</g><g>${ball(0,0,N1)+cap(48,'Neutron')}</g>`;
+const [gF,gD,gT,gH,gN]=rx.querySelectorAll('g');rx.append(gF);let RW=600;
+const fit=()=>{const b=rx.getBoundingClientRect();if(!b.height)return;RW=340*b.width/b.height;rx.setAttribute('viewBox',`0 0 ${RW} 340`)};
+const cl=v=>Math.max(0,Math.min(1,v)),put=(g,x,y,o,k=1)=>{g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(3)})`);g.setAttribute('opacity',o.toFixed(3))};
+function react(t){
+  const c=RW/2,L=RW*.15,R=RW*.85,mix=(a,b,k)=>a+(b-a)*k;
+  if(t<0){put(gD,L,96,1);put(gT,L,232,1);put(gF,c,170,1);put(gH,R,104,1);put(gN,R,240,1);return}
+  const p=t%6000/6000,i=cl(p/.42)**2,o=1-(1-cl((p-.45)/.3))**2,inn=cl(p/.07)*(p<.43),out=cl((p-.44)/.04)*cl((1-p)/.05),f=cl((p-.4)/.28);
+  put(gD,mix(L,c-12,i),mix(96,164,i),inn);put(gT,mix(L,c+12,i),mix(232,176,i),inn);
+  put(gF,c,170,p<.4?0:cl(f/.15)*cl((1-f)/.45),.3+1.1*Math.sqrt(f));
+  put(gH,mix(c,R,o),mix(170,104,o),out);put(gN,mix(c,R,o),mix(170,240,o),out);
+}
+let rSeen=true;const rio=new IntersectionObserver(e=>{rSeen=e[0].isIntersecting});rio.observe(rx);
+const rro=new ResizeObserver(()=>{fit();if(still)react(-1)});rro.observe(rx);fit();
+if(still)react(-1);else{const go2=t=>{if(rSeen)react(t);requestAnimationFrame(go2)};react(1500);requestAnimationFrame(go2)}
 
 // Opening illustration: plasma ring inside D-shaped magnets
 const cv=$('torus'),cx=cv.getContext('2d'),T=Math.PI*2,tilt=.5;

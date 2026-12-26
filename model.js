@@ -1,7 +1,7 @@
 // Fusion grid calculator. An illustration, not a forecast.
 // Units: generation in TWh (billion kWh), CO2 in million metric tons (Mt).
 // 2025 base: EIA, electric power sector. See sources.md.
-const BASE = { year: 2025, end: 2060, total: 4260, coal: 731, gas: 1700, coalCO2: 750, gasCO2: 712, otherCO2: 23 };
+const BASE = { year: 2025, end: 2100, total: 4260, coal: 731, gas: 1700, coalCO2: 750, gasCO2: 712, otherCO2: 23 };
 const PLANT = { gw: 1, cf: 0.9, ramp: 15 };          // plant size, share of hours running, years to reach full build rate
 const PLANT_TWH = PLANT.gw * 8.76 * PLANT.cf;        // 7.884 TWh a year
 const CAR = 4.29;                                    // EPA: metric tons CO2e per car per year

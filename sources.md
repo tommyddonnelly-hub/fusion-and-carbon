@@ -13,6 +13,9 @@ Checked December 26, 2026. EIA's 2025 figures are preliminary and may be revised
 | Electricity shares, 2025 | Fossil 58%, nuclear 18%, wind 11%, solar 7%, hydro 6%, biomass 1%, coal 17%, gas 41% | [EIA, Electricity in the U.S.](https://www.eia.gov/energyexplained/electricity/electricity-in-the-us.php) |
 | Generation used in calculator | Total 4,260; coal 731; gas about 1,700 billion kWh | [EIA, January 2026](https://www.eia.gov/todayinenergy/detail.php?id=67005) |
 | Wind and solar added in 2025 | 12 + 75 = 87 billion kWh | EIA emissions report |
+| Europe, 2025 | Total 5,111.5; coal 654.2; gas 1,223.4 billion kWh; wind and solar up 71 | [Ember yearly electricity data](https://ember-energy.org/data/yearly-electricity-data/), file dated December 1, 2026. Includes Russia and Türkiye |
+| Asia, 2025 | Total 16,834.6; coal 8,757.3; gas 1,696.9 billion kWh; wind and solar up 596 | Same. Excludes the Middle East |
+| Europe and Asia power CO2, 2025 (estimates) | Europe: coal 690, gas 495, other 80. Asia: coal 8,470, gas 800, other 131 million metric tons | Ember counts emissions over the whole fuel life cycle. To match EIA's smokestack-only basis: EIA's U.S. rate per kWh x (Ember's regional rate / Ember's U.S. rate) |
 | Typical car | 4.29 metric tons CO2e a year | [EPA](https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references) |
 | Warming per 1,000 billion tons CO2 | 0.45°C (likely 0.27 to 0.63) | [IPCC AR6 WG1 SPM, D.1.1](https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/), read in a Department of Energy copy |
 | U.S. share of fossil CO2 | 13% | [Global Carbon Project press release, 2025](https://www.cger.nies.go.jp/gcp/pdf/20251113/CarbonBudget2025_CICERO_press_E.pdf) |
@@ -33,6 +36,7 @@ General physics background, not tied to one source: fuel above 100 million °C, 
 - Construction takes 15 years to reach full pace and stops when no fossil power is left.
 - CO2 per kWh is EIA's 2025 CO2 divided by EIA's 2025 generation for each fuel.
 - Without fusion, gas meets extra need; coal and gas shrink together when clean power outpaces demand.
+- Regions: plant-building and clean power sliders are set for a U.S.-sized grid and scaled by each region's 2025 electricity use (Europe 1.2 times, Asia 4 times). Each region is calculated separately, then added. One demand growth rate applies to all regions switched on.
 
 ## Photos
 

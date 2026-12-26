@@ -124,11 +124,12 @@ svg text{font-family:Archivo,Arial,sans-serif}
   <p>Choose when fusion arrives and how fast it grows. The charts compare your grid with the same grid without fusion. <b>This is an illustration, not a forecast.</b></p>
   <div class="tool">
     <div>
+      <div class="f" style="margin-top:0"><label id="rg-l">Build the grid for</label><div class="row" id="regions" role="group" aria-labelledby="rg-l" style="margin:8px 0 6px"></div><small>Switch on any one, two or all three.</small></div>
       <div class="row" id="presets" role="group" aria-label="Starting points"></div>
       <div class="f"><label for="start">First commercial plant opens <output id="o-start"></output></label><input type="range" id="start" min="2032" max="2055" step="1"></div>
       <div class="f"><label for="rate">Plants built each year, at full pace <output id="o-rate"></output></label><input type="range" id="rate" min="0" max="30" step="1"><small>Large plants of 1 gigawatt each. Full pace takes 15 years to reach.</small></div>
-      <div class="f"><label for="demand">Growth in electricity use <output id="o-demand"></output></label><input type="range" id="demand" min="0" max="5" step="0.1"><small>U.S. power generation grew about 3% in 2025. <span id="o-times"></span></small></div>
-      <div class="f"><label for="clean">Other clean power added each year <output id="o-clean"></output></label><input type="range" id="clean" min="0" max="160" step="5"><small>In billion kilowatt-hours. Wind and solar added about 87 in 2025.</small></div>
+      <div class="f"><label for="demand">Growth in electricity use <output id="o-demand"></output></label><input type="range" id="demand" min="0" max="5" step="0.1"><small><span id="o-grew"></span> <span id="o-times"></span></small></div>
+      <div class="f"><label for="clean">Other clean power added each year <output id="o-clean"></output></label><input type="range" id="clean" min="0" max="160" step="5"><small>In billion kilowatt-hours. Wind and solar added about <span id="o-ws"></span> in 2025.</small></div>
       <div class="f"><label id="fl-l">Fusion replaces first</label><div class="row" role="group" aria-labelledby="fl-l" style="margin:8px 0 0"><button type="button" data-first="coal">Coal</button><button type="button" data-first="gas">Natural gas</button></div></div>
     </div>
     <div>
@@ -138,19 +139,19 @@ svg text{font-family:Archivo,Arial,sans-serif}
         <div><b id="r-car"></b><span>cars' yearly emissions, matching the 2100 cut</span></div>
       </div>
       <p id="say" aria-live="polite"></p>
-      <div class="ch"><h3>CO₂ from U.S. power plants (million metric tons a year)</h3><svg id="c1" role="img" aria-label="Line chart of power plant emissions with and without fusion, 2025 to 2100"></svg></div>
+      <div class="ch"><h3>CO₂ from power plants (million metric tons a year)</h3><svg id="c1" role="img" aria-label="Line chart of power plant emissions with and without fusion, 2025 to 2100"></svg></div>
       <div class="ch"><h3>Where the electricity comes from (billion kilowatt-hours a year)</h3><div style="display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:#e9dbe2;margin:4px 0 8px"><span style="white-space:nowrap"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#ff4f86;margin-right:6px"></i>Fusion</span><span style="white-space:nowrap"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#a58f9b;margin-right:6px"></i>Coal</span><span style="white-space:nowrap"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#e08a55;margin-right:6px"></i>Natural gas</span><span style="white-space:nowrap"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#7fd0b8;margin-right:6px"></i>Other clean power</span></div><svg id="c2" role="img" aria-label="Stacked area chart of electricity by source, 2025 to 2100"></svg></div>
     </div>
   </div>
-  <div class="two" style="align-items:start"><div><h3>How the calculator works</h3><p class="note">Each fusion plant is assumed to run 90% of the time, making about 7.9 billion kilowatt-hours a year. That avoids about 8 million tons of CO₂ a year if it replaces coal, or 3 million if it replaces gas. Construction stops once no fossil power is left to replace. Plants that wear out before 2100 are assumed to be replaced.</p></div>
-  <div><h3>What it leaves out</h3><p class="note">The chosen growth and building rates hold steady all the way to 2100, which real ones would not. Also left out: costs, prices, power lines, hour-by-hour supply, new policies and emissions from building plants. Without fusion, gas covers any extra need, and coal and gas shrink together when other clean power outpaces demand. Current nuclear and hydropower output stays level.</p></div></div>
+  <div class="two" style="align-items:start"><div><h3>How the calculator works</h3><p class="note">Each fusion plant is assumed to run 90% of the time, making about 7.9 billion kilowatt-hours a year. That avoids about 8 million tons of CO₂ a year if it replaces coal, or 3 to 4 million if it replaces gas. Construction stops once no fossil power is left to replace. Plants that wear out before 2100 are assumed to be replaced.</p><p class="note">Switching on more regions raises the building sliders to match how much electricity each one uses. Each region is worked out separately, then added up. Europe here includes Russia and Türkiye. Asia does not include the Middle East.</p></div>
+  <div><h3>What it leaves out</h3><p class="note">The chosen growth and building rates hold steady all the way to 2100, which real ones would not. Also left out: costs, prices, power lines, hour-by-hour supply, new policies and emissions from building plants. In every region, gas is assumed to cover any extra need without fusion, and coal and gas shrink together when other clean power outpaces demand. Current nuclear and hydropower output stays level.</p></div></div>
 </div></section>
 
 <section><div class="in two">
   <div><h2>What that would mean for the climate</h2>
     <p>Warming depends on the total CO₂ the whole world has added to the air. The United States produces about 13% of each year's fossil CO₂, so no American power source can stop warming alone.</p>
-    <p>The warming avoided by your grid looks small because it counts only U.S. power plants, and only until 2100. A plant design that works here could also be built in countries where electricity use is growing much faster, and MIT's study expects strong fusion growth in places such as India and Africa.</p></div>
-  <div><div class="big" id="r-deg"></div><p style="font-size:19px;margin-top:12px">of warming avoided by the grid you built above, through U.S. power plants alone</p>
+    <p id="warm"></p></div>
+  <div><div class="big" id="r-deg"></div><p style="font-size:19px;margin-top:12px">of warming avoided by the grid you built above, through power plants in <span id="r-where"></span> alone</p>
     <p class="note">Based on the climate panel IPCC's best estimate of 0.45°C of warming for every 1,000 billion tons of CO₂. The likely range is 0.27 to 0.63°C.</p></div>
 </div></section>
 
@@ -197,6 +198,7 @@ $('src').innerHTML=[
 ['EIA, CO₂ emissions by source and sector, 2025','https://www.eia.gov/tools/faqs/faq.php?id=75&t=11'],
 ['EIA, Electricity in the United States','https://www.eia.gov/energyexplained/electricity/electricity-in-the-us.php'],
 ['EIA, 2025 power generation by coal, gas and solar','https://www.eia.gov/todayinenergy/detail.php?id=67005'],
+['Ember, yearly electricity data (Europe and Asia, 2025)','https://ember-energy.org/data/yearly-electricity-data/'],
 ['EPA, yearly emissions of a typical car (4.29 metric tons)','https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references'],
 ['MIT, The Role of Fusion Energy in a Decarbonized Electricity System, 2024','https://news.mit.edu/2024/fusion-energy-could-play-major-role-global-response-climate-change-1024'],
 ['IPCC, Climate Change 2021, Summary for Policymakers (section D.1)','https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/'],
@@ -212,13 +214,14 @@ $('src').innerHTML=[
 // Grid tool
 const pre={Early:{start:2032,rate:20},Middle:{start:2037,rate:10},Late:{start:2045,rate:5},'No fusion':{start:2037,rate:0}};
 const END=BASE.end;
-let S={...pre.Middle,demand:1.5,clean:80,first:'coal'}, rows;
+let S={regions:['us'],...pre.Middle,demand:1.5,clean:80,first:'coal'}, rows;
 const F=['start','rate','demand','clean'], fmt=n=>Math.round(n).toLocaleString('en-US');
+$('regions').innerHTML=Object.keys(REGIONS).map(k=>`<button type="button" data-region="${k}">${REGIONS[k].button}</button>`).join('');
 $('presets').innerHTML=Object.keys(pre).map(k=>`<button type="button" data-pre="${k}">${k}</button>`).join('');
 // Round grid spacing that gives about 4 to 7 lines at any scale
 const nice=v=>{const p=10**Math.floor(Math.log10(v/4));return p*[1,2,5,10].find(k=>v/(p*k)<=6)};
 function axes(svg,max,step){
-  const w=svg.clientWidth||600,h=svg.clientHeight||270,l=max>=1e5?62:max>=1e4?54:46,r=8,t=12,b=28,x=y=>l+(y-2025)/(END-2025)*(w-l-r),Y=v=>h-b-v/max*(h-t-b);let g='';
+  const w=svg.clientWidth||600,h=svg.clientHeight||270,l=max>=1e6?74:max>=1e5?62:max>=1e4?54:46,r=8,t=12,b=28,x=y=>l+(y-2025)/(END-2025)*(w-l-r),Y=v=>h-b-v/max*(h-t-b);let g='';
   for(let v=0;v<=max;v+=step)g+=`<line x1="${l}" x2="${w-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#4d2c3c"/><text x="${l-7}" y="${Y(v)+5}" text-anchor="end" font-size="13" fill="#d3b9c5">${fmt(v)}</text>`;
   for(const y of w<420?[2025,2060,2100]:[2025,2040,2060,2080,2100])g+=`<text x="${x(y)}" y="${h-7}" text-anchor="${y===END?'end':y===2025?'start':'middle'}" font-size="13" fill="#d3b9c5">${y}</text>`;
   return{w,h,x,Y,g};
@@ -245,21 +248,27 @@ function draw(){
 function render(){
   rows=runModel(S);const z=rows[rows.length-1],cut=z.co2No-z.co2,pct=z.co2No?cut/z.co2No*100:0;
   for(const k of F)$(k).value=S[k];
-  $('o-start').textContent=S.start;$('o-rate').textContent=S.rate||'None';$('o-demand').textContent=S.demand.toFixed(1)+'% a year';$('o-clean').textContent=S.clean;
+  $('o-start').textContent=S.start;const on=S.regions.map(k=>REGIONS[k]),nm=on.map(r=>r.name),where=nm.length>2?nm.slice(0,-1).join(', ')+' and '+nm[2]:nm.join(' and '),add=f=>on.reduce((t,r)=>t+f(r),0);
+  $('o-rate').textContent=S.rate?fmt(S.regions.reduce((t,k)=>t+Math.max(1,Math.round(S.rate*scale(k))),0)):'None';$('o-demand').textContent=S.demand.toFixed(1)+'% a year';$('o-clean').textContent=fmt(Math.round(S.clean*add(r=>r.total)/REGIONS.us.total/5)*5);
+  for(const k of F)$(k).setAttribute('aria-valuetext',$('o-'+k).textContent);
+  const gr=add(r=>r.grew)/add(r=>r.total-r.grew)*100;$('o-grew').textContent=(on.length>1?'Together, their':S.regions[0]==='us'?'U.S.':on[0].name+'\'s')+` power generation grew about ${gr<1?gr.toFixed(1):Math.round(gr)}% in 2025.`;$('o-ws').textContent=fmt(add(r=>r.wind_solar));$('r-where').textContent=where;
+  $('warm').textContent=S.regions.join()==='us'?"The warming avoided by your grid looks small because it counts only U.S. power plants, and only until 2100. A plant design that works here could also be built in countries where electricity use is growing much faster, and MIT's study expects strong fusion growth in places such as India and Africa.":`Your grid counts only power plants in ${where}, and only until 2100. A plant design that works in one place could also be built in others, and MIT's study expects strong fusion growth in places such as India and Africa.`;
   $('start').disabled=!S.rate;
   $('r-cut').textContent=Math.round(pct)+'%';$('r-cut-l').textContent='less power plant CO₂ in 2100 than without fusion';
-  $('r-tot').textContent=z.avoided>=1000?(z.avoided/1000).toFixed(1)+' billion':fmt(z.avoided)+' million';
+  $('r-tot').textContent=z.avoided>=1000?(z.avoided>=1e5?fmt(z.avoided/1000):(z.avoided/1000).toFixed(1))+' billion':fmt(z.avoided)+' million';
   $('r-car').textContent=cut/CAR>=1000?(cut/CAR/1000).toFixed(1)+' billion':fmt(cut/CAR)+' million';
-  const tm=z.need/BASE.total;$('o-times').textContent=S.demand?`At this pace, use in 2100 would be ${tm<10?tm.toFixed(1):Math.round(tm)} times today's.`:'';
-  const w=z.avoided/1e6*.45;$('r-deg').textContent=w<.0005?(w?'Under 0.001°C':'0°C'):w.toFixed(3)+'°C';
+  const tm=z.need/rows[0].need;$('o-times').textContent=S.demand?`At this pace, use in 2100 would be ${tm<10?tm.toFixed(1):Math.round(tm)} times today's.`:'';
+  const w=z.avoided/1e6*.45;$('r-deg').textContent=w<.0005?(w?'Under 0.001°C':'0°C'):w.toFixed(w<.1?3:2)+'°C';
   const gone=z.coal+z.gas<1, noCoal=rows.find(r=>r.coal<1);
-  $('say').textContent=S.rate?(z.fusion<1?'By 2100 other clean power covers everything coal and gas once did, so this grid does not need fusion.':`By 2100 there are ${fmt(z.plants)} fusion plants making ${Math.round(z.fusion/z.need*100)}% of U.S. electricity.`+(gone?' No coal or gas is left to replace.':noCoal?` Coal power is gone by ${noCoal.y}. After that fusion replaces gas, which saves less CO₂ per plant.`:'')):'With no fusion, only other clean power can push coal and gas off the grid. Move that slider to see how much it can do.';
+  $('say').textContent=S.rate?(z.fusion<1?'By 2100 other clean power covers everything coal and gas once did, so this grid does not need fusion.':`By 2100 there are ${fmt(z.plants)} fusion plants making ${Math.round(z.fusion/z.need*100)}% of the electricity in ${where}.`+(gone?' No coal or gas is left to replace.':noCoal?` Coal power is gone by ${noCoal.y}. After that fusion replaces gas, which saves less CO₂ per plant.`:'')):'With no fusion, only other clean power can push coal and gas off the grid. Move that slider to see how much it can do.';
+  document.querySelectorAll('[data-region]').forEach(b=>{const sel=S.regions.includes(b.dataset.region);b.setAttribute('aria-pressed',sel);b.title=sel&&S.regions.length===1?'At least one region stays on':''});
   document.querySelectorAll('[data-first]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.first===S.first));
   document.querySelectorAll('[data-pre]').forEach(b=>{const p=pre[b.dataset.pre];b.setAttribute('aria-pressed',p.rate===S.rate&&(p.start===S.start||!S.rate))});
   draw();
 }
 for(const k of F)$(k).addEventListener('input',e=>{S[k]=+e.target.value;render()});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pre)S={...S,...pre[b.dataset.pre]};if(b.dataset.first)S.first=b.dataset.first;render()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pre)S={...S,...pre[b.dataset.pre]};if(b.dataset.first)S.first=b.dataset.first;
+  const g=b.dataset.region;if(g){const next=Object.keys(REGIONS).filter(k=>(k===g)!==S.regions.includes(k));if(next.length)S.regions=next}render()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 const go=d=>{if(d&&d.start)S={...S,...d};render()};hot?.ready?hot.ready(go):go(hot?.data);
 if(!rows)render();

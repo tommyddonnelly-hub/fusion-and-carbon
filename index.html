@@ -21,8 +21,8 @@ figure{margin:0}img{display:block;width:100%;height:auto}figcaption,.note{font-s
 .dark{background:#1b0812;color:#fbeef3;--ink:#fbeef3;--soft:#d3b9c5;--hot:#ff6f9b;--line:#573345}
 /* opening */
 .hero{padding:0;position:relative}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;min-height:88vh;min-height:88svh;gap:24px}
-.hero p{font-size:19px;color:var(--soft)}.hero h1{margin-bottom:20px;font-size:clamp(34px,min(5vw,8.5vh),84px)}.hero figcaption{text-align:center}
+.hero .in{width:min(100% - 36px,max(1800px,205vh));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;min-height:88vh;min-height:88svh;gap:24px}
+.hero p{font-size:19px;color:var(--soft)}.hero h1{margin-bottom:20px;font-size:clamp(34px,min(5vw,8.5vh),120px)}.hero figcaption{text-align:center}
 canvas{display:block;width:min(100%,92vh);width:min(100%,92svh);margin:auto;aspect-ratio:1/.86}
 .btn{display:inline-block;background:#ff4f86;color:#1b0812;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:4px;margin-top:6px}
 /* bars */
@@ -284,24 +284,50 @@ const rro=new ResizeObserver(()=>{fit();if(still)react(-1)});rro.observe(rx);fit
 if(still)react(-1);else{const go2=t=>{if(rSeen)react(t);requestAnimationFrame(go2)};react(1500);requestAnimationFrame(go2)}
 
 // Opening illustration: plasma ring inside D-shaped magnets
-const cv=$('torus'),cx=cv.getContext('2d'),T=Math.PI*2,tilt=.5;
+let cx=$('torus').getContext('2d'),mags={};const cv=$('torus'),T=Math.PI*2,tilt=.5;
 const pt=(u,v,r,e=1)=>{const R=1+r*Math.cos(v),X=R*Math.cos(u),Z=R*Math.sin(u),H=r*e*Math.sin(v);return[X,Z*Math.sin(tilt)-H*Math.cos(tilt),Z]};
 function frame(t){
   const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w)return;
-  if(cv.width!==Math.round(w*d)){cv.width=w*d;cv.height=h*d}
+  const cw=Math.round(w*d),ch=Math.round(h*d);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
   cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);const s=w*.318,ox=w/2,oy=h*.52;
   const P=(u,v,r,e)=>{const[a,b,z]=pt(u,v,r,e);return[ox+a*s,oy+b*s,z]};
-  const coil=(u,front)=>{cx.beginPath();for(let i=0;i<=40;i++){const p=P(u,i/40*T,.53,1.28);i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])}
-    cx.closePath();cx.lineJoin='round';cx.lineWidth=s*.085;cx.strokeStyle=front?'#a9552a':'#5d2a1c';cx.stroke();cx.lineWidth=s*.028;cx.strokeStyle=front?'#f0a878':'#96502f';cx.stroke()};
-  const N=18;for(let i=0;i<N;i++){const u=(i+.5)/N*T;if(Math.sin(u)<=.15)coil(u,0)}
+  // Each magnet is split where it passes around the plasma: far side drawn behind the ring, near side in front
+  const N=16,RC=.55,E=1.28,st=Math.sin(tilt),ct=Math.cos(tilt),mix3=(m,n,f)=>`rgb(${m.map((x,i)=>x+(n[i]-x)*f|0)})`;
+  const coil=(u,near)=>{const c=Math.atan2(st,Math.sin(u)*ct)+(near?0:Math.PI),J=28;cx.lineCap='butt';
+    for(const[wd,dk,lt]of[[.07,[78,35,24],[176,90,46]],[.024,[128,66,40],[246,176,130]]]){cx.lineWidth=s*wd;
+      for(let j=0;j<J;j++){cx.beginPath();for(let i=0;i<=4;i++){const p=P(u,c+((j+i*.3)/J-.5)*Math.PI,RC,E);i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])}
+        cx.strokeStyle=mix3(dk,lt,.5+(near?.5:-.5)*Math.sin((j+.5)/J*Math.PI));cx.stroke()}}};
+  // Solid ring, so the plasma hides whatever is behind it; r stays inside the magnets
+  const ky=Math.hypot(st,1.3*ct),tube=(r,c)=>{cx.save();cx.translate(ox,oy);cx.scale(1,ky);cx.beginPath();cx.ellipse(0,0,s,s*st/ky,0,0,T);cx.restore();
+    cx.save();cx.translate(ox,oy);cx.scale(1,ky);cx.lineWidth=2*r*s;cx.strokeStyle=c;cx.stroke();cx.restore()};
+  const us=[];for(let i=0;i<N;i++)us.push((i+.5)/N*T);us.sort((m,n)=>Math.sin(m)-Math.sin(n));
+  const layer=f=>{const m=cx,c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;cx=c.getContext('2d');cx.setTransform(d,0,0,d,0,0);f();cx=m;return c};
+  const key=cv.width+'x'+cv.height;
+  // The magnets and the solid ring do not move, so draw them once for each size and reuse them
+  if(mags.key!==key){mags={key};mags.back=layer(()=>{
+  us.forEach(u=>coil(u,false));
+  for(let r=.42;r>.325;r-=.0125)tube(r,'rgba(170,30,90,.065)');
+  tube(.32,'#4d0f30');
+  });
+  mags.front=layer(()=>{
+  // In the center hole, the front of the plasma ring hides the feet of the far magnets
+  const far=us.filter(u=>Math.sin(u)<0),nearer=us.filter(u=>Math.sin(u)>0);
+  const above=(xm,f)=>{cx.save();cx.beginPath();cx.moveTo(ox-xm*s,0);
+    for(let i=0;i<=120;i++){const x=(i/60-1)*xm;let y=1e9;
+      for(let k=0;k<=60;k++){const a=k/60*Math.PI,q=.32**2-(x-Math.cos(a))**2;if(q>=0)y=Math.min(y,Math.sin(a)*st-ky*Math.sqrt(q))}
+      cx.lineTo(ox+x*s,y>9?h:oy+y*s)}
+    cx.lineTo(ox+xm*s,0);cx.closePath();cx.clip();f();cx.restore()};
+  above(w/2/s,()=>far.forEach(u=>coil(u,true)));
+  above(.68,()=>nearer.forEach(u=>coil(u,false)));
+  nearer.forEach(u=>coil(u,true));
+  });}
+  cx.drawImage(mags.back,0,0,w,h);
   cx.globalCompositeOperation='lighter';
-  const gl=cx.createRadialGradient(ox,oy,s*.2,ox,oy,s*1.27);gl.addColorStop(0,'rgba(255,60,120,.05)');gl.addColorStop(.62,'rgba(255,60,120,.3)');gl.addColorStop(1,'rgba(255,60,120,0)');cx.fillStyle=gl;cx.fillRect(0,0,w,h);
   for(let k=0;k<54;k++){const r=.1+.21*((k*.618)%1),v0=k/54*T+t*.00035;
     for(let j=0;j<4;j++){cx.beginPath();for(let i=0;i<=16;i++){const u=(j+i/16)/4*T,p=P(u,v0+u*3,r,1.3);i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])}
       const c=1-(r-.1)/.21;cx.lineWidth=1.2+c*3;cx.strokeStyle=`rgba(255,${70+c*130|0},${125+c*90|0},${.13+.1*Math.sin(t*.0012+k+j*2)**2+(j<2?.07:0)})`;cx.stroke()}}
   cx.globalCompositeOperation='source-over';
-  // Front magnets are left out in the middle so the plasma shows
-  for(let i=0;i<N;i++){const u=(i+.5)/N*T;if(Math.sin(u)>.15&&Math.abs(Math.cos(u))>.72)coil(u,1)}
+  cx.drawImage(mags.front,0,0,w,h);
 }
 let seen=true;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(cv);
 if(still){frame(0);const r2=new ResizeObserver(()=>frame(0));r2.observe(cv)}
